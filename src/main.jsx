@@ -556,59 +556,46 @@ function Header() {
   }, []);
 
   return (
-    <>
-      <div className={`topline${isHome ? " home-topline" : ""}`}>
-        <span>
-          <Phone size={13} /> +91 97115 30411
-        </span>
-        <span>
-          <Mail size={13} /> wild@wildwatercreek.com
-        </span>
-        <a href={wa()}>
-          Plan your river escape <ArrowUpRight size={13} />
-        </a>
-      </div>
-      <header
-        className={`header${isHome ? ` home-header${scrolled ? " home-header-scrolled" : ""}` : ""
-          }`}
-      >
-        <div className="nav-wrap">
-          <Link to="/" className="brand">
-            <img
-              src={IMG + "wild-water-creek-logo.png"}
-              alt="Wild Water Creek"
-            />
-          </Link>
-          <button
-            className="menu-toggle"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle navigation"
-            aria-expanded={open}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
-          <nav className={open ? "nav open" : "nav"}>
-            <NavLink to="/">Home</NavLink>
-            <NavLink to="/about">About</NavLink>
-            <div className="nav-dropdown">
-              <NavLink to="/camps" aria-haspopup="true">
-                Our Camps <ChevronDown size={12} />
-              </NavLink>
-              <div className="nav-submenu">
-                <NavLink to="/camps/bhikiyasain">Bhikiyasain</NavLink>
-                <NavLink to="/camps/pancheshwar">Pancheshwar</NavLink>
-              </div>
+    <header
+      className={`header${isHome ? ` home-header${scrolled ? " home-header-scrolled" : ""}` : ""
+        }`}
+    >
+      <div className="nav-wrap">
+        <Link to="/" className="brand">
+          <img
+            src={IMG + "wild-water-creek-logo.png"}
+            alt="Wild Water Creek"
+          />
+        </Link>
+        <button
+          className="menu-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav className={open ? "nav open" : "nav"}>
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <div className="nav-dropdown">
+            <NavLink to="/camps" aria-haspopup="true">
+              Our Camps <ChevronDown size={12} />
+            </NavLink>
+            <div className="nav-submenu">
+              <NavLink to="/camps/bhikiyasain">Bhikiyasain</NavLink>
+              <NavLink to="/camps/pancheshwar">Pancheshwar</NavLink>
             </div>
-            <NavLink to="/activities">Activities</NavLink>
-            <NavLink to="/journal">Journal</NavLink>
-            <NavLink to="/faq">FAQs</NavLink>
-            <Link className="nav-cta" to="/contact">
-              Enquire now <ArrowUpRight size={16} />
-            </Link>
-          </nav>
-        </div>
-      </header>
-    </>
+          </div>
+          <NavLink to="/activities">Activities</NavLink>
+          <NavLink to="/journal">Journal</NavLink>
+          <NavLink to="/faq">FAQs</NavLink>
+          <Link className="nav-cta" to="/contact">
+            Enquire now <ArrowUpRight size={16} />
+          </Link>
+        </nav>
+      </div>
+    </header>
   );
 }
 function TripadvisorIcon() {
@@ -923,19 +910,19 @@ function Hero() {
   const slides = [
     {
       image: P.hero,
-      kicker: "RAW HIMALAYAN ADVENTURE · UTTARAKHAND",
+      // kicker: "RAW HIMALAYAN ADVENTURE · UTTARAKHAND",
       script: "For the restless",
       line: "Two riverside camps. Countless ways to go wild.",
     },
     {
       image: P.river,
-      kicker: "FOLLOW THE RIVER · FIND YOUR WILD",
+      // kicker: "FOLLOW THE RIVER · FIND YOUR WILD",
       script: "Where the rivers run free",
       line: "Untamed landscapes. Real comfort. Local know-how.",
     },
     {
       image: P.panch,
-      kicker: "THE KUMAON HIMALAYA · INDIA",
+      // kicker: "THE KUMAON HIMALAYA · INDIA",
       script: "The wild is calling",
       line: "Choose your camp and plan your next river escape.",
     },
@@ -2174,9 +2161,19 @@ function Journal() {
     </Layout>
   );
 }
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  React.useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

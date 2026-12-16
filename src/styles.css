@@ -17,9 +17,11 @@
 }
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: "DM Sans", sans-serif;
@@ -37,26 +39,6 @@ select {
 img {
   display: block;
   max-width: 100%;
-}
-.topline {
-  height: 36px;
-  background: #173432;
-  color: #e9eee8;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 4.2%;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-}
-.topline span,
-.topline a {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-.topline a {
-  font-weight: 700;
 }
 .header {
   height: 92px;
@@ -289,7 +271,9 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #061c1ad9, transparent 70%);
+  background:
+    linear-gradient(0deg, #272626d9, transparent 70%),
+    linear-gradient(#24242460, #23232360);
 }
 .hero-card img {
   position: absolute;
@@ -297,6 +281,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(40%);
   transition: transform 0.5s;
 }
 .hero-card:hover img {
@@ -1552,8 +1537,11 @@ img {
 }
 @media (max-width: 1000px) {
   .hero-sidecards {
-    right: 3%;
-    bottom: 12%;
+    position: static;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 5% 36px;
+    background: var(--paper);
   }
   .hero-card {
     width: 150px;
@@ -1594,14 +1582,6 @@ img {
   }
 }
 @media (max-width: 700px) {
-  .topline {
-    height: 32px;
-    padding: 0 4%;
-    font-size: 9px;
-  }
-  .topline span:nth-child(2) {
-    display: none;
-  }
   .header {
     height: 76px;
   }
@@ -1955,6 +1935,19 @@ img {
   }
 }
 
+@media (max-width: 360px) {
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .footer-main > div {
+    min-width: 0;
+  }
+  .footer-main a {
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Brand-led refinements and source-faithful FAQ presentation */
 .faq-answer {
   white-space: pre-line;
@@ -2262,18 +2255,9 @@ img {
   }
 }
 
-.home-topline {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 51;
-  background: transparent;
-  color: #fff;
-}
 .home-header {
   position: absolute;
-  top: 36px;
+  top: 0;
   left: 0;
   right: 0;
   background: transparent;
@@ -2358,7 +2342,7 @@ img {
 }
 @media (max-width: 700px) {
   .home-header {
-    top: 32px;
+    top: 0;
   }
   .hero {
     min-height: 750px;
@@ -2916,3 +2900,5 @@ img {
 .pack-item p {
   color: var(--muted) !important;
 }
+
+
